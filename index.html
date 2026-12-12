@@ -241,7 +241,8 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 #ecard h2{font-size:clamp(25px,5.2vh,43px);padding:0 8%;margin:.45em auto}
 #ecard blockquote{border-block:1px solid #77553955;padding:1em 0;margin:1em 0;font:700 clamp(16px,3vh,22px)/1.5 var(--f-b)}
 #ecard .big{font-size:clamp(16px,2.8vh,22px);padding-inline:22px}
-#ecard .seal{top:2px;right:0;width:clamp(44px,8vh,64px)}
+#ecard{overflow-x:hidden}
+#ecard .seal{top:7px;right:8px;width:clamp(44px,8vh,64px)}
 #ecard .k{padding:0 13%}
 #ecard p{line-height:1.6}
 .field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:.5em 0;border-bottom:1px solid #71553544}
@@ -275,7 +276,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
 /* 자료를 불러오는 동안에도 글자를 읽을 수 있게 합니다. */
-.plate,#name,#box,.card,.panel{background-color:#f3e6c9;border-color:#b39461}
+.plate,#name,#box,.card,.panel{background-color:#f3e6c9;background-clip:padding-box;border-color:#b39461}
 #draftbar{pointer-events:none;top:auto;bottom:0;font-size:11px;padding:1px 8px}
 #title .head{word-break:keep-all}
 #choices #reading{display:none}
@@ -846,7 +847,7 @@ function showEnding(sc){
   if(!list.includes(id)){list.push(id);store.set(key()+':endings',JSON.stringify(list))}
   store.set(key()+':last',JSON.stringify(report(S)));store.del(key());
   const no=G.endings.indexOf(id)+1;
-  $('#ecard').innerHTML='<div class="seal">결말<b>'+no+'</b></div><p class="k">'+(id==='E7'?'숨은 이야기':'강민우의 이야기')+' · '+list.length+' / '+G.endings.length+'</p><h2>'+esc(sc.title||id)+'</h2>'+
+  $('#ecard').innerHTML='<div class="seal">결말<b>'+no+'</b></div><p class="k">'+(id==='E7'?'숨은 이야기':'강민우의 이야기')+' · 발견한 결말 '+list.length+' / '+G.endings.length+'</p><h2>'+esc(sc.title||id)+'</h2>'+
   '<p>내가 내린 결정 '+S.hist.length+'회　·　모은 자료 '+S.papers.length+'개</p><blockquote>'+esc(sc.question||'다시 돌아간다면 어떤 선택을 할까?')+'</blockquote>'+
   '<div class="erow"><button class="plate big" data-panel="path">나의 역사 기록</button><button class="pill" data-panel="facts">실제 역사</button></div>'+
   '<div class="erow" style="margin-top:12px">'+(S.hist.length?'<button class="pill" data-a="back">마지막 선택으로</button>':'')+'<button class="pill" data-panel="album">결말 도감</button><button class="pill" data-a="title">첫 화면</button></div>';
