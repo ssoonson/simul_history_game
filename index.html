@@ -514,24 +514,29 @@ function setBg(name){
 /* 캐릭터 */
 const slotTok=[0,0];
 function silhouette(name,e){return `<div class="phc"><svg viewBox="0 0 200 420" preserveAspectRatio="xMidYMax meet"><circle cx="100" cy="88" r="54"/><path d="M14 420C14 230 52 158 100 158S186 230 186 420Z"/></svg><span>${esc(name)} · char/${esc(name)}_${esc(e||'기본')}.png</span></div>`}
+function syncSolo(){
+  const slots=[...document.querySelectorAll('#chars .slot')];
+  const solo=slots.filter(el=>!el.classList.contains('hide')&&el.innerHTML).length===1;
+  slots.forEach(el=>el.classList.toggle('solo',solo));
+}
 function renderChars(){
   const slots=document.querySelectorAll('#chars .slot');
   const showPh=!/^(아니오|아니요|no|숨김)$/i.test(G.meta['빈캐릭터표시']||'');
-  const solo=S.chars.filter(Boolean).length===1;
   slots.forEach((el,ix)=>{
     const c=S.chars[ix];
-    el.classList.toggle('solo',solo);
     el.classList.toggle('dim',S.act!==ix);
-    if(!c){el.classList.add('hide');el.dataset.k='';return}
-    const k=c.n+'|'+c.e;if(el.dataset.k===k){el.classList.remove('hide');return}
-    el.dataset.k=k;const tok=++slotTok[ix];
+    if(!c){slotTok[ix]++;el.classList.add('hide');el.dataset.k='';el.innerHTML='';return}
+    const k=c.n+'|'+c.e;if(el.dataset.k===k){if(el.innerHTML)el.classList.remove('hide');return}
+    el.dataset.k=k;el.innerHTML='';el.classList.add('hide');const tok=++slotTok[ix];
     resolveChar(c.n,c.e).then(u=>{
       if(tok!==slotTok[ix])return;
       if(u){el.innerHTML=`<img alt="${esc(c.n)}" src="${u}">`;el.classList.remove('hide')}
       else if(showPh){el.innerHTML=silhouette(c.n,c.e);el.classList.remove('hide')}
-      else el.classList.add('hide');
+      else{el.innerHTML='';el.classList.add('hide')}
+      syncSolo();
     });
   });
+  syncSolo();
 }
 function place(who,expr){
   let ix=S.chars.findIndex(c=>c&&c.n===who);
@@ -648,7 +653,7 @@ function pick(i){
 }
 function restoreView(){
   setBg(S.bg);musicName=null;playMusic(S.music);
-  document.querySelectorAll('#chars .slot').forEach(s=>s.dataset.k='');renderChars();renderHud();
+  document.querySelectorAll('#chars .slot').forEach((s,ix)=>{slotTok[ix]++;s.dataset.k='';s.innerHTML='';s.classList.add('hide')});renderChars();renderHud();
   $('#kbtn').classList.remove('new');
 }
 function hideCovers(){document.querySelectorAll('.cover').forEach(c=>c.classList.remove('on'));$('#choices').classList.remove('on');$('#cine').classList.remove('on');$('#stage').classList.remove('cine');$('#stage').classList.add('playing')}
@@ -672,7 +677,7 @@ function showEnding(sc){
 }
 function showTitle(){
   clearInterval(typing);typing=null;hideCovers();$('#stage').classList.remove('playing');$('#box').classList.add('hide');
-  document.querySelectorAll('#chars .slot').forEach(s=>{s.classList.add('hide');s.dataset.k=''});
+  document.querySelectorAll('#chars .slot').forEach((s,ix)=>{slotTok[ix]++;s.classList.add('hide');s.dataset.k='';s.innerHTML=''});
   S=null;stopMusic();
   const m=G.meta;$('#ttl').textContent=m['제목']||'제목 없는 게임';$('#kicker').textContent=m['부제']||'';$('#sub').textContent=m['소개']||'';
   document.title=m['제목']||document.title;
