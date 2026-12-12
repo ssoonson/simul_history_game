@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>피로 물든 계급장</title>
-<meta name="claude:search" content="6월 민주 항쟁을 다룬, 선택에 따라 이야기가 달라지는 비주얼노벨형 웹 게임입니다. 그림이 화면을 가득 채운 무대에서 종이 대사창을 눌러 읽고, 선택지를 고르면 용기와 민주시민 점수가 바뀌어 세 결말 중 하나에 닿습니다. 배경지식을 알려 주는 알고 가기 창과, 시나리오를 검사하고 미리 플레이하는 작업실이 있습니다.">
+<meta name="description" content="6학년 학생들이 쓴 선택형 역사 이야기. 강민우의 눈으로 1979년부터 1987년까지를 따라가 봅니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
@@ -142,7 +142,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 #draftbar{display:none;position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:45;background:var(--brass);color:var(--ink);font-weight:700;font-size:13px;padding:3px 14px;border-radius:0 0 8px 8px}
 #draftbar.on{display:block}
 #rot{display:none}
-@media (orientation:portrait) and (max-width:700px){#rot{display:grid;position:fixed;inset:0;place-items:center;text-align:center;background:var(--night);color:var(--mist);font-family:var(--f-b);font-size:20px;z-index:99;padding:24px}}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- 작업실 ---------- */
@@ -184,10 +184,108 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 .guide pre{background:#f1e6cc;padding:14px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.6}
 .guide li{margin-bottom:6px}
 @media(max-width:600px){.flow .sc{grid-template-columns:1fr}.bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4em}}
+/* 수업판 */
+#title .pic:after{background:linear-gradient(#170e0bd9, #190d0620 55%, #140a05c9)}
+#title .head{margin-top:7vh}
+#title #ttl{font-size:clamp(34px,min(11.5vh,10vw),108px);letter-spacing:.015em}
+#title #sub{font-family:var(--f-b);font-size:clamp(15px,2.9vh,23px);color:#fff4d9;text-shadow:0 1px 6px #000,0 2px 14px #000}
+#title #kicker{font:700 clamp(12px,2vh,17px) var(--f-u);letter-spacing:.12em;color:#f4d49e;margin-bottom:.9em}
+#title .act{margin-bottom:clamp(52px,10vh,100px);width:min(96%,800px)}
+#title .act .row{gap:8px}
+#title .pill{background:#1c110ad9}
+#title .foot{align-items:center;margin:0 1vw}
+#title #found{color:#ffe4b2;text-decoration:none}
+#top{background-color:#28180e;gap:clamp(6px,1vw,16px);padding-inline:2.2vw}
+#top .tb2{min-height:36px;border-radius:7px}
+#scores{display:flex;align-items:center;line-height:1.18;white-space:nowrap;gap:1.6vw}
+#scores b{font:400 clamp(16px,2.9vh,23px) var(--f-d);color:#ffe3ab}
+#scores small{font-size:clamp(12px,2vh,16px);border-left:1px solid #d6b57888;padding-left:1.5vw}
+#scores em{font-size:clamp(11px,1.8vh,15px);color:#edc992;font-style:normal}
+#box{padding-bottom:42px;min-height:calc(3.3 * var(--dfont) + 76px)}
+#box.thought #text{font-style:italic;color:#4e3f33}
+#more{font:700 13px var(--f-u);bottom:7px;right:2vw}
+#reading{position:absolute;bottom:0;left:1.5vw;display:flex;gap:4px;align-items:center}
+#reading button,.inlinebtn{color:#604322;padding:5px 12px;font:700 14px var(--f-u);background:none;border:0;min-height:36px;border-radius:5px}
+#reading button:disabled{opacity:.4;cursor:default}
+#reading button[aria-pressed=true],.inlinebtn{background:#673c26;color:#fff3d4}
+#choices{inset:var(--top) 0 0 0;background:linear-gradient(90deg,#120c08a8,#130d09c9,#120c08a8);overflow:auto;padding:14px 6vw;justify-content:flex-start}
+#choices>header{width:min(100%,760px);margin-top:auto;text-align:center;color:#fff7e5;word-break:keep-all}
+#choices>header div,.folio{font:700 clamp(12px,2vh,16px) var(--f-u);letter-spacing:.09em;color:#efc586}
+#choices h2{margin:.5em 0 .45em;font:700 clamp(18px,3.6vh,29px)/1.5 var(--f-b);text-wrap:balance;text-shadow:0 2px 4px #000}
+.opt{width:min(100%,720px);min-height:48px;flex:none;word-break:keep-all}
+#choices footer{margin-bottom:auto;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#choices footer button{font-size:14px}
+#cine{background:#100a0688;inset:var(--top) 0 0}
+#cine small{color:#fff4d9;background:#170c08b3;padding:6px;width:fit-content;margin:auto}
+#cine.on #ctext{animation:rise .45s both}
+#cine.paper #ctext{width:min(88vw,620px);padding:clamp(16px,5vh,46px);color:#352317;background:repeating-linear-gradient(0deg,#99683809 0 1px,transparent 1px 5px),#f5ead2;text-shadow:none;text-align:left;font-size:clamp(16px,3vh,23px);box-shadow:0 12px 60px #0007;outline:1px solid #926843;outline-offset:-9px;max-height:65vh;overflow:auto}
+#cine.paper strong{display:block;font:400 1.55em var(--f-d);color:#772c1d}
+#cine.paper span{display:block;font:700 .78em var(--f-u);border-bottom:1px solid #74513377;margin:.8em 0;padding-bottom:.9em;color:#775037}
+#cine.paper .news strong{border-top:4px double;border-bottom:1px solid;padding:.22em 0;text-align:center}
+#stage.clean :is(#top,#box,#cine,#toast,#choices){visibility:hidden}
+#stage.clean {cursor:zoom-out}
+#stage:not(.playing) #top,.playing:has(#ending.on) #top{visibility:hidden}
+#chars .slot img{animation:enter .36s ease-out}
+@keyframes enter{from{opacity:.2;transform:translateY(9px)}}
+#bg .pic:not(.tall){animation:quiet 11s ease-out both}
+@keyframes quiet{from{transform:scale(1.035)}}
+#modal .body,.card{word-break:keep-all;overflow-wrap:anywhere}
+#modal .body{overscroll-behavior:contain}
+.klist button{min-height:45px}
+.klist small,.archive small,.timeline small{display:block;font:700 13px/1.55 var(--f-u);color:#84412d}
+.archive{border-bottom:1px solid #63452744;padding:.55em 0}
+.timeline{border-left:2px solid #987246;margin:12px 8px;padding-left:20px}
+.timeline section{position:relative;margin-bottom:1em}
+.timeline section:before{content:'';width:10px;height:10px;background:var(--seal);border-radius:100%;position:absolute;left:-26px;top:5px}
+.timeline section p{font-size:.88em;color:#715035}
+#ecard h2{font-size:clamp(25px,5.2vh,43px);padding:0 8%;margin:.45em auto}
+#ecard blockquote{border-block:1px solid #77553955;padding:1em 0;margin:1em 0;font:700 clamp(16px,3vh,22px)/1.5 var(--f-b)}
+#ecard .big{font-size:clamp(16px,2.8vh,22px);padding-inline:22px}
+#ecard .seal{top:2px;right:0;width:clamp(44px,8vh,64px)}
+#ecard .k{padding:0 13%}
+#ecard p{line-height:1.6}
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:.5em 0;border-bottom:1px solid #71553544}
+.field :is(select,input){max-width:50%;padding:7px;font:600 16px var(--f-u);accent-color:#883927;background:#fff9eb;color:#392012}
+@media(hover:hover){.opt:hover,.plate:hover{filter:brightness(1.08) drop-shadow(0 3px 6px #0007)}.klist button:hover{background:#fff3d3}.tb2:hover,.pill:hover{color:white;border-color:#fff}}
+@media(max-height:510px),(max-width:760px){
+#scores{flex-direction:column;align-items:start;gap:2px}
+#scores small{border:0;padding:0;font-size:12px}#scores em{display:none}
+#title .head{margin-top:4vh}#title .act{margin-bottom:40px;gap:6px}
+#title .pill{min-height:35px;padding:0 12px}#title #sub{margin-top:5px}
+#top .tb2{padding:0 9px}
+#box{min-height:0;padding:4px 12px 34px}#reading button{min-height:30px;font-size:12px}
+#choices{gap:7px;padding-block:9px}#choices h2{font-size:17px;margin:.22em 0}
+#choices .opt{min-height:40px;padding:0 10px}
+#choices footer button{min-height:34px}
+}
+@media(max-width:700px) and (orientation:portrait){
+#rot{display:none}#top{--top:65px;flex-wrap:wrap;height:auto;padding:8px 10px}
+#scores{width:100%;flex-direction:row;justify-content:space-between;align-items:center}
+#top .tb2{height:36px;flex:1;justify-content:center}
+:root{--top:88px}
+#title .head{margin-top:10vh}#title .act{margin-bottom:12vh}#title #ttl{font-size:11vw}#title #sub{font-size:15px}
+#chars .slot{height:65%;width:65%;bottom:14%}
+#box{padding:10px 6px 44px}#more{font-size:11px;bottom:8px}
+#reading{gap:0;left:0}#reading button{padding-inline:8px}
+#cine{padding-inline:4%}#ctext{font-size:23px}
+#choices{gap:14px}#choices .opt{padding-block:7px}#choices h2{font-size:20px}
+#ecard .seal{display:none}
+}
+@media(max-height:330px){#title #sub{display:none}#title .head{margin-top:5px}#title #ttl{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* 자료를 불러오는 동안에도 글자를 읽을 수 있게 합니다. */
+.plate,#name,#box,.card,.panel{background-color:#f3e6c9;border-color:#b39461}
+#draftbar{pointer-events:none;top:auto;bottom:0;font-size:11px;padding:1px 8px}
+#title .head{word-break:keep-all}
+#choices #reading{display:none}
+#modal a{color:#713223}
+#skip:disabled{display:none}
+@media(max-height:450px){#cine.paper #ctext{max-height:60vh;padding:13px 20px;font-size:15px;line-height:1.45}}
 </style>
 </head>
 <body>
-<div id="rot"><div>화면을 가로로 돌려 주세요</div></div>
+
 
 <section id="game" class="view">
  <div id="stage">
@@ -196,12 +294,12 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
   <div id="top">
    <div id="scores"></div>
    <button class="tb2" id="kbtn" type="button">알고 가기</button>
-   <button class="tb2" id="logbtn" type="button">기록</button>
+   <button class="tb2" id="logbtn" data-panel="log" type="button">기록</button>
    <button class="tb2" id="sndbtn" type="button">소리</button>
-   <button class="tb2" id="menubtn" type="button">메뉴</button>
+   <button class="tb2" id="menubtn" data-panel="menu" type="button">메뉴</button>
   </div>
   <div id="cine"><p id="ctext"></p><small>화면을 눌러 계속</small></div>
-  <div id="box" class="hide"><div id="name"></div><p id="text"></p><div id="more">▼</div></div>
+<div id="box" class="hide"><div id="name"></div><p id="text"></p><div id="reading"><button id="prev">이전</button><button id="auto" aria-pressed="false">자동</button><button id="skip">건너뛰기</button></div><div id="more">다음 ▾</div></div>
   <div id="choices" class="layer"></div>
   <div id="toast"></div>
 
@@ -213,18 +311,23 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
     <p id="sub"></p>
    </div>
    <div class="act">
-    <button class="plate big" id="bnew" type="button">처음부터</button>
     <div class="row">
-     <button class="pill" id="bcont" type="button" hidden>이어하기</button>
-     <button class="pill" id="bknow" type="button">알고 가기 모음</button>
-     <button class="pill" id="bfull" type="button">전체 화면으로</button>
+     <button class="plate big" id="bcont" hidden>이어하기</button>
+     <button class="plate big" id="bnew" data-panel="intro">새 이야기</button>
     </div>
+    <div class="row">
+     <button class="pill" data-panel="path">나의 기록</button>
+     <button class="pill" data-panel="history">역사의 기록</button>
+     <button class="pill" data-panel="album">결말 도감</button>
+     <button class="pill" data-panel="settings">환경 설정</button>
+    </div>
+
    </div>
-   <div class="foot"><span><span id="found"></span><br><span id="maker"></span></span><button id="tlink" type="button">작업실</button></div>
+   <div class="foot"><span id="maker"></span><button data-panel="album" id="found"></button><button id="bfull">전체 화면</button></div>
   </div>
 
   <div id="ending" class="layer cover"><div class="card" id="ecard"></div></div>
-  <div id="modal" class="layer cover"><div class="panel"><header><h3 id="mtitle"></h3><button class="pill x" id="mclose" type="button">닫기</button></header><div class="body" id="mbody"></div></div></div>
+  <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle" class="layer cover"><div class="panel"><header><h3 id="mtitle"></h3><button class="pill x" id="mclose" type="button">닫기</button></header><div class="body" id="mbody"></div></div></div>
   <div id="draftbar">작업실에서 고친 내용으로 미리보기 중</div>
   <div id="loading">이야기를 불러오는 중…</div>
  </div>
@@ -259,6 +362,11 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 배경: 교실                    ← bg/교실.png 를 보여 줘요
 음악: 교실아침                 ← music/교실아침.mp3 를 틀어요 (음악: 없음 → 끄기)
 알고가기: 호헌조치              ← 알고 가기 버튼이 켜져요
+시공간: 1980년 5월 | 광주 | 시민
+질문: 지금 무엇을 할까요?
+자료: 편지 | 보낸 날 | 본문
+회상: S21 | S21을 지나온 경우에만 읽는 문장
+이어지는말: S14/1 | S14의 첫 선택을 고른 경우에만 읽는 문장
 
 자막: 1980년 5월, 광주           ← 화면 가운데에 크게 (영화 자막처럼)
 해설: 설명하는 글                ← 대사창에 이름 없이 나오는 글
@@ -270,13 +378,12 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 점수: 용기+1                    ← 선택 없이 점수 바꾸기
 등장: 시위자1(사망)              ← 말없이 캐릭터만 화면에 보여 주기
 퇴장                            ← 화면의 캐릭터 모두 내보내기
-
-선택: 손을 든다 → 학급회의 [용기+1, 민주시민+2]
+선택: 손을 든다 → 학급회의 [용기+1, 신뢰+2] | 친구가 나를 바라보았다.
 선택: 가만히 있는다 → 하굣길
 다음: 하굣길                    ← 선택 없이 다음 장면으로
 
-조건: 용기 3 이상 그리고 민주시민 4 이상 → 결말이름
-조건: 용기 2 이상 또는 민주시민 2 이상 → 다른결말
+조건: 용기 3 이상 그리고 신뢰 4 이상 → 결말이름
+조건: 용기 2 이상 또는 신뢰 2 이상 → 다른결말
 다음: 남은결말                   ← 조건이 모두 안 맞을 때
 
 === 결말: 결말이름 ===
@@ -302,9 +409,9 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const NARR=new Set(['해설','나레이션','내레이션','설명','']);
+const NARR=new Set(['속마음','해설','나레이션','내레이션','설명','']);
 const DIRS={bg:'bg/',char:'char/',music:'music/',know:'know/'};
-const EXTS={bg:['png','PNG','jpg','jpeg','webp'],char:['png','PNG','webp'],know:['png','PNG','jpg','jpeg','webp'],music:['mp3','MP3','m4a','wav']};
+const EXTS={bg:['jpg','png','PNG','jpeg','webp'],char:['png','PNG','webp'],know:['png','PNG','jpg','jpeg','webp'],music:['mp3','MP3','m4a','wav']};
 const KIND_KO={bg:'배경',char:'캐릭터',music:'음악',know:'알고 가기 그림'};
 const COLORS=['#b23a2e','#3d5a96','#4d7a4a','#c79b55'];
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.codePointAt(0))%360;return h};
@@ -343,6 +450,17 @@ function parse(text){
       if(/^퇴장/.test(t)){push({t:'exit',v:''});return}
       push({t:'say',who:'',text:t});return}
     switch(key){
+      case '시공간':cur.place=val.split('|').map(s=>s.trim());break;
+      case '질문':cur.question=val;break;
+      case '자료':push({t:'say',cine:true,who:'',paper:val.split('|').map(s=>s.trim()),text:val});break;
+      case '이어지는말':{
+        const [when,...text]=val.split('|'),[id,opt]=when.trim().split('/');
+        push({t:'say',who:'',prior:id,option:Number(opt),text:text.join('|').trim()});break
+      }
+      case '회상':{
+        const [seen,...text]=val.split('|');
+        push({t:'say',who:'',seen:seen.trim(),text:text.join('|').trim()});break
+      }
       case '배경':push({t:'bg',v:cleanName(val)});break;
       case '음악':push({t:'music',v:/^(없음|끄기|끔|멈춤)$/.test(val)?'':cleanName(val)});break;
       case '알고가기':push({t:'know',v:cleanName(val)});break;
@@ -351,7 +469,7 @@ function parse(text){
       case '등장':{const m=val.match(/^(.+?)\s*[\(（](.+?)[\)）]\s*$/);push({t:'show',who:(m?m[1]:val).trim(),expr:m?m[2].trim():''});break}
       case '제목':cur.title=val;break;
       case '선택':{
-        const o=parseChoice(val);o.ln=ln;
+        const [action,...response]=val.split('|'),o=parseChoice(action.trim());o.ln=ln;o.note=response.join('|').trim();
         if(!o.text)G.errors.push(`${ln}번째 줄: 선택지 글이 비어 있어요.`);
         const last=S[S.length-1];
         if(last&&last.t==='choice')last.opts.push(o);else push({t:'choice',opts:[o]});
@@ -420,6 +538,8 @@ function finish(G){
     const where=`'${n}' 장면`;
     for(const s of st){
       const L=`${s.ln}번째 줄(${where})`;
+      if(s.prior&&!G.scenes[s.prior]?.steps.find(x=>x.t==='choice')?.opts[s.option-1])E.push(L+' 이전 선택 번호를 확인하세요.');
+      if(s.seen&&!has(s.seen))E.push(L+' 회상 장면을 확인하세요.');
       if(s.t==='go'&&!has(s.to))E.push(`${L}: 다음 장면 '${s.to}'이 없어요.${near(s.to)}`);
       if(s.t==='cond'&&s.to&&!has(s.to))E.push(`${L}: 조건의 장면 '${s.to}'이 없어요.${near(s.to)}`);
       if(s.t==='know'&&!G.knows[s.v])E.push(`${L}: 알고 가기 '${s.v}'이 없어요. === 알고가기: ${s.v} === 를 만들어 주세요.`);
@@ -465,7 +585,7 @@ const resolved=new Map(),pending=new Map();
 const tryImg=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(true);i.onerror=()=>r(false);i.src=u});
 const tryAudio=u=>fetch(u,{method:'HEAD',cache:'no-cache'}).then(r=>r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')).catch(()=>false);
 function resolve(kind,name){
-  if(!name)return Promise.resolve(null);
+  if(!name||name==='없음')return Promise.resolve(null);
   const key=kind+'|'+name;
   if(resolved.has(key))return Promise.resolve(resolved.get(key));
   if(pending.has(key))return pending.get(key);
@@ -485,15 +605,15 @@ const resolveChar=(n,e)=>(e&&e!=='기본'?resolve('char',n+'_'+e):Promise.resolv
 
 /* ================= 게임 진행 ================= */
 let G=null,S=null,SRC='',useDraft=false,typing=null,busy=false;
-const key=()=>'vn:'+(G.meta['제목']||'game')+(useDraft?':draft':'');
+const key=()=>'history-v2:'+(G.meta['제목']||'game')+(useDraft?':draft':'');
 const muted=()=>store.get('vn:mute')==='1';
 
 function newState(scene){
   const sc={};G.scores.forEach(k=>sc[k]=0);
-  return {scene:scene||G.start,i:0,scores:sc,bg:'',music:'',chars:[null,null],act:-1,knows:[],cur:'',hist:[],log:[]};
+  return {scene:scene||G.start,i:0,scores:sc,bg:'',music:'',chars:[null,null],act:-1,knows:[],cur:'',visited:[],papers:[],hist:[],log:[]};
 }
 function save(){if(S)store.set(key(),JSON.stringify(S))}
-function load(){try{return JSON.parse(store.get(key())||'null')}catch(e){return null}}
+function load(){const s=readList('',null);return s&&G.scenes[s.scene]?.steps[s.i]&&Array.isArray(s.papers)?s:null}
 function foundEndings(){try{return JSON.parse(store.get(key()+':endings')||'[]')}catch(e){return []}}
 
 /* 배경 */
@@ -504,11 +624,11 @@ function setBg(name){
     if(tok!==bgTok)return;
     const d=document.createElement('div');d.className='pic';d.style.opacity=0;
     if(u){d.style.backgroundImage=`url("${u}")`;const im=new Image();im.onload=()=>{if(im.naturalWidth/im.naturalHeight<1.2){d.classList.add('tall');d.innerHTML=`<i style="background-image:url('${u}')"></i><img alt="" src="${u}">`}};im.src=u}
-    else if(name==='없음'){d.classList.add('ph-bg');d.innerHTML='<span>배경 그림 준비 중</span>'}
-    else if(name){d.classList.add('ph-bg');d.innerHTML=`<span>배경 그림 자리 · <b>bg/${esc(name)}.png</b></span>`}
+    else if(name)d.classList.add('ph-bg');
+
     else d.style.background='var(--night)';
     host.appendChild(d);requestAnimationFrame(()=>d.style.opacity=1);
-    setTimeout(()=>{while(host.children.length>1)host.firstChild.remove()},700);
+    setTimeout(()=>{if(tok!==bgTok)return;while(host.children.length>1)host.firstChild.remove()},700);
   });
 }
 /* 캐릭터 */
@@ -541,20 +661,20 @@ function renderChars(){
 function place(who,expr){
   let ix=S.chars.findIndex(c=>c&&c.n===who);
   if(ix<0)ix=!S.chars[0]?0:!S.chars[1]?1:(S.act===0?1:0);
-  S.chars[ix]={n:who,e:expr||''};S.act=ix;
+  S.chars[ix]={n:who,e:expr||((S.chars[ix]?.n===who&&S.chars[ix].e)||'')};S.act=ix;
 }
 /* 음악 */
 const decks=[new Audio(),new Audio()];let deck=0,musicName=null;
 decks.forEach(a=>{a.loop=true;a.preload='auto'});
-function fade(a,to,ms,done){const from=a.volume,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms);try{a.volume=from+(to-from)*k}catch(e){}if(k<1)requestAnimationFrame(f);else done&&done()};requestAnimationFrame(f)}
+function fade(a,to,ms,done){const token=a.fadeId=(a.fadeId||0)+1,from=a.volume,t0=performance.now();const f=t=>{if(token!==a.fadeId)return;const k=Math.min(1,(t-t0)/ms);try{a.volume=from+(to-from)*k}catch(e){}if(k<1)requestAnimationFrame(f);else done&&done()};requestAnimationFrame(f)}
 function playMusic(name,force){
   if(name===musicName&&!force)return;musicName=name;
   const old=decks[deck];
   if(!old.paused)fade(old,0,600,()=>old.pause());
   if(!name||muted())return;
-  const go=u=>{if(!u||musicName!==name)return;deck=1-deck;const a=decks[deck];
+  const go=u=>{if(!u||muted()||musicName!==name)return;deck=1-deck;const a=decks[deck];
     if(a.src!==new URL(u,location.href).href)a.src=u;
-    a.currentTime=0;a.volume=0;a.play().then(()=>fade(a,.8,900)).catch(()=>{})};
+    a.currentTime=0;a.volume=0;a.play().then(()=>{if(!muted()&&musicName===name)fade(a,volume,900)}).catch(()=>{})};
   const k='music|'+name;
   if(resolved.has(k))go(resolved.get(k));else resolve('music',name).then(go);
 }
@@ -562,11 +682,12 @@ function stopMusic(){decks.forEach(a=>a.pause());musicName=null}
 
 /* 점수판 */
 function renderHud(){
-  const hide=/^(숨김|아니오|아니요)$/.test(G.meta['점수표시']||'');
-  $('#scores').innerHTML=hide?'':G.scores.map((k,i)=>`<div class="stat"><i style="--c:${COLORS[i%4]}"></i><span>${esc(k)}</span><b>${S.scores[k]??0}</b></div>`).join('');
-  const kb=$('#kbtn');kb.classList.toggle('show',S.knows.length>0);
+  const [date,place,role]=current().place||['',current().title||S.scene,''];
+  $('#scores').innerHTML='<b>'+esc(date)+'</b><small>'+esc(place)+'</small><em>'+esc(G.hero)+(/^19\d\d년/.test(date)?' · '+(parseInt(date)-1958)+'세':'')+' · '+esc(role)+'</em>';
+  $('#kbtn').classList.add('show');$('#kbtn').textContent=S.cur?'알고 가기':'역사';
   $('#sndbtn').textContent=muted()?'소리 꺼짐':'소리';
 }
+
 function toast(msg,cls){const d=document.createElement('div');d.className='tst '+(cls||'');d.textContent=msg;$('#toast').appendChild(d);setTimeout(()=>d.remove(),2500)}
 function applyFx(fx){
   const show=!/^(숨김|아니오|아니요)$/.test(G.meta['점수표시']||'');
@@ -591,10 +712,13 @@ function go(name){
   run();
 }
 function run(){
+  if(S.response){renderHud();return showSay(S.response)}
   let guard=0;
   while(guard++<500){
     const sc=G.scenes[S.scene];
     if(!sc){toast('장면을 찾을 수 없어요');return showTitle()}
+    if(S.visited.at(-1)!==S.scene){S.visited.push(S.scene);$('#kbtn').classList.remove('new')}
+    renderHud();
     const st=sc.steps[S.i];
     if(!st){if(sc.kind==='결말')return showEnding(sc);toast(`'${sc.name}' 장면 다음에 갈 곳이 없어요`);return showTitle()}
     switch(st.t){
@@ -606,51 +730,129 @@ function run(){
       case 'exit':if(!st.v)S.chars=[null,null];else S.chars=S.chars.map(c=>c&&c.n===st.v?null:c);S.act=-1;renderChars();break;
       case 'cond':if(evalCond(st.expr)){if(!G.scenes[st.to])break;S.scene=st.to;S.i=0;S.chars=[null,null];S.act=-1;S.cur='';renderChars();continue}break;
       case 'go':S.scene=st.to;S.i=0;S.chars=[null,null];S.act=-1;S.cur='';renderChars();if(!G.scenes[st.to]){toast(`'${st.to}' 장면이 없어요`);return showTitle()}continue;
-      case 'say':save();return showSay(st);
+      case 'say':if(st.prior&&!S.hist.some(h=>h.snap.scene===st.prior&&h.option===st.option))break;if(st.seen&&!S.visited.includes(st.seen))break;save();return showSay(st);
       case 'choice':save();return showChoice(st);
     }
     S.i++;
   }
   toast('장면이 끝없이 돌고 있어요. 다음: 줄을 확인해 주세요.');showTitle();
 }
-function showSay(st){
-  const who=st.who,narr=!who||NARR.has(who),hero=who===G.hero;
-  if(!narr&&who!=='나'&&st.expr!=='그림')place(who,st.expr);else if(st.expr==='그림'){S.chars=[null,null];S.act=-1}else S.act=-1;
-  renderChars();
-  const cine=!!st.cine;
-  $('#stage').classList.toggle('cine',cine);
-  const box=cine?$('#cine'):$('#box'),nm=$('#name'),tx=cine?$('#ctext'):$('#text');
-  $('#box').classList.toggle('hide',cine);$('#cine').classList.toggle('on',cine);
-  box.classList.remove('hide');if(!cine)box.classList.toggle('narr',narr);
-  nm.textContent=narr?'':who;nm.classList.toggle('hero',hero);
-  S.log.push([narr?'':who,st.text]);if(S.log.length>80)S.log.shift();
+const prefNum=(k,d)=>{const n=store.get('history:'+k);return n===null?d:Number(n)};
+let speed=prefNum('speed',26),volume=prefNum('volume',65)/100,auto=false,autoTimer,choiceTime=0;
+let read=new Set(),lastFocus;
+const current=()=>G.scenes[S.scene];
+const step=()=>S.response||current().steps[S.i];
+const shown=id=>$(id).classList.contains('on');
+const inPlay=()=>S&&!shown('#modal')&&!shown('#ending')&&!shown('#title')&&!shown('#tool');
+function pauseAuto(){
+  auto=false;clearTimeout(autoTimer);$('#auto').setAttribute('aria-pressed','false');$('#auto').textContent='자동';
+}
+function textKey(st){return S.scene+'#'+S.i+'#'+st.text}
+function ready(st){
+  clearInterval(typing);typing=null;
+  $('#more').classList.add('on');
+  if(!st.response&& !read.has(textKey(st))){
+    read.add(textKey(st));
+    store.set(key()+':read',JSON.stringify([...read].slice(-650)));
+  }
+  clearTimeout(autoTimer);
+  if(auto&&inPlay())autoTimer=setTimeout(()=>{if(auto&&inPlay())advance()},Math.max(1850,st.text.length*105+750));
+}
+function pageText(st){
+  const tx=$(st.cine?'#ctext':'#text');
+  clearInterval(typing);typing=null;
   $('#more').classList.remove('on');
-  const full=st.text;let n=0;tx.textContent='';
-  clearInterval(typing);
-  typing=setInterval(()=>{n+=1;tx.textContent=full.slice(0,n);if(n>=full.length){clearInterval(typing);typing=null;$('#more').classList.add('on')}},26);
+  const full=st.text;
+  if(st.paper){
+    tx.className=st.paper[0].match(/신문|라디오/)?'news':'';
+    tx.innerHTML='<strong>'+esc(st.paper[0])+'</strong><span>'+esc(st.paper[1])+' · 재구성</span>'+esc(st.paper.slice(2).join(' '));
+    ready(st);return;
+  }
+  tx.className='';tx.textContent='';
+  if(!speed||st.cine){tx.textContent=full;ready(st);return}
+  let n=0;
+  typing=setInterval(()=>{tx.textContent=full.slice(0,++n);if(n>=full.length)ready(st)},speed);
+}
+function showSay(st){
+  const who=st.who||'',narr=NARR.has(who),cine=!!st.cine;
+  if(!narr&&who!=='나'&&st.expr!=='그림')place(who,st.expr);
+  else {if(st.expr==='그림')S.chars=[null,null];S.act=-1}
+  renderChars();
+  $('#choices').classList.remove('on');
+  $('#stage').classList.toggle('cine',cine);
+  $('#box').classList.toggle('hide',cine);
+  $('#box').classList.toggle('thought',who==='속마음');
+  $('#box').classList.toggle('narr',narr);
+  $('#cine').classList.toggle('on',cine);
+  $('#cine').classList.toggle('paper',!!st.paper);
+  $('#name').textContent=st.response?'선택의 여운':who==='속마음'?'민우의 속마음':narr?'':who;
+  $('#name').classList.toggle('hero',who===G.hero);
+  $('#prev').disabled=!S.log.length;
+  $('#skip').disabled=!read.has(textKey(st))||!!st.response;
+  if(st.paper&&!S.papers.some(p=>p[0]===st.paper[0]))S.papers.push(st.paper);
+  S.log.push([narr?'':who,st.text]);if(S.log.length>160)S.log.shift();
+  pageText(st);
 }
 function advance(){
-  if(busy)return;
-  const st=G.scenes[S.scene]?.steps[S.i];
-  if(!st||st.t!=='say')return;
-  if(typing){clearInterval(typing);typing=null;(st.cine?$('#ctext'):$('#text')).textContent=st.text;$('#more').classList.add('on');return}
+  if(!inPlay())return;
+  if($('#stage').classList.contains('clean')){$('#stage').classList.remove('clean');return}
+  const st=step();if(!st||st.t!=='say')return;
+  if(typing){$(st.cine?'#ctext':'#text').textContent=st.text;ready(st);return}
+  clearTimeout(autoTimer);
+  if(S.response){const to=st.to;delete S.response;if(to)return go(to)}
   S.i++;run();
 }
+function skipRead(){
+  pauseAuto();
+  const known=new Set(read);
+  for(let i=0;i<250&&inPlay();i++){
+    const st=step();
+    if(!st||st.t!=='say'||st.response||!known.has(textKey(st)))break;
+    clearInterval(typing);typing=null;advance();
+  }
+}
 function showChoice(st){
+  pauseAuto();choiceTime=performance.now();
   $('#more').classList.remove('on');$('#cine').classList.remove('on');$('#stage').classList.remove('cine');$('#box').classList.add('hide');
-  const c=$('#choices');
-  c.innerHTML=st.opts.map((o,i)=>`<button class="opt plate" type="button" data-i="${i}" style="animation-delay:${i*90}ms"><b>${i+1}</b><span>${esc(o.text)}</span></button>`).join('');
-  c.classList.add('on');
+  const c=$('#choices'),scene=current();
+  c.innerHTML='<header><div>선택 '+String(S.hist.length+1).padStart(2,'0')+'　·　'+esc(scene.title)+'</div><h2>'+esc(scene.question||S.log.at(-1)?.[1]||'어떻게 할까?')+'</h2></header>'+
+    st.opts.map((o,i)=>'<button class="opt plate" type="button" data-i="'+i+'" style="animation-delay:'+i*65+'ms"><b>'+(i+1)+'</b><span>'+esc(o.text)+'</span></button>').join('')+
+    '<footer>'+(S.papers.length?'<button class="pill" data-panel="papers">'+esc(S.papers.at(-1)[0])+' 다시 보기</button>':'')+'<button class="pill" data-panel="log">대화 다시 읽기</button></footer>';
+  c.classList.add('on');c.scrollTop=0;
 }
 function pick(i){
-  const st=G.scenes[S.scene].steps[S.i],o=st.opts[i];if(!o)return;
-  const snap=JSON.parse(JSON.stringify(S));delete snap.hist;
-  S.hist.push(snap);if(S.hist.length>30)S.hist.shift();
+  if(!inPlay()||!shown('#choices')||performance.now()-choiceTime<260)return;
+  const st=step(),o=st?.opts?.[i];if(!o)return;
+  const {hist,...before}=S;
+  const snap=JSON.parse(JSON.stringify(before));
+  S.hist.push({snap,option:i+1,label:o.text,note:o.note,place:current().place||[],title:current().title});
   S.log.push(['▶ 선택',o.text]);
-  $('#choices').classList.remove('on');
-  applyFx(o.fx);
-  if(o.to)go(o.to);else{S.i++;run()}
+  $('#choices').classList.remove('on');applyFx(o.fx);
+  if(o.note){S.response={t:'say',text:o.note,to:o.to,response:true};save();showSay(S.response)}
+  else if(o.to)go(o.to);else{S.i++;run()}
 }
+function rewind(i){
+  const entry=S.hist[i];if(!entry)return;
+  pauseAuto();dismiss();hideCovers();
+  S={...entry.snap,hist:S.hist.slice(0,i)};
+  restoreView();run();
+}
+function report(s){
+  return {hist:s.hist.map(({snap,...h})=>h),scene:s.scene,papers:s.papers,knows:s.knows};
+}
+function showEnding(sc){
+  pauseAuto();clearInterval(typing);typing=null;
+  const id=sc.name,list=foundEndings();
+  if(!list.includes(id)){list.push(id);store.set(key()+':endings',JSON.stringify(list))}
+  store.set(key()+':last',JSON.stringify(report(S)));store.del(key());
+  const no=G.endings.indexOf(id)+1;
+  $('#ecard').innerHTML='<div class="seal">결말<b>'+no+'</b></div><p class="k">'+(id==='E7'?'숨은 이야기':'강민우의 이야기')+' · '+list.length+' / '+G.endings.length+'</p><h2>'+esc(sc.title||id)+'</h2>'+
+  '<p>내가 내린 결정 '+S.hist.length+'회　·　모은 자료 '+S.papers.length+'개</p><blockquote>'+esc(sc.question||'다시 돌아간다면 어떤 선택을 할까?')+'</blockquote>'+
+  '<div class="erow"><button class="plate big" data-panel="path">나의 역사 기록</button><button class="pill" data-panel="facts">실제 역사</button></div>'+
+  '<div class="erow" style="margin-top:12px">'+(S.hist.length?'<button class="pill" data-a="back">마지막 선택으로</button>':'')+'<button class="pill" data-panel="album">결말 도감</button><button class="pill" data-a="title">첫 화면</button></div>';
+  $('#ecard').scrollTop=0;$('#ending').classList.add('on');$('#box').classList.add('hide');$('#cine').classList.remove('on');$('#stage').classList.remove('cine');$('#choices').classList.remove('on');
+}
+
 function restoreView(){
   setBg(S.bg);musicName=null;playMusic(S.music);
   document.querySelectorAll('#chars .slot').forEach((s,ix)=>{slotTok[ix]++;s.dataset.k='';s.innerHTML='';s.classList.add('hide')});renderChars();renderHud();
@@ -658,30 +860,18 @@ function restoreView(){
 }
 function hideCovers(){document.querySelectorAll('.cover').forEach(c=>c.classList.remove('on'));$('#choices').classList.remove('on');$('#cine').classList.remove('on');$('#stage').classList.remove('cine');$('#stage').classList.add('playing')}
 function startNew(scene){
-  hideCovers();S=newState(scene);musicName=null;setBg('');restoreView();$('#box').classList.add('hide');
+  pauseAuto();read=new Set(readList(':read'));  hideCovers();S=newState(scene);musicName=null;setBg('');restoreView();$('#box').classList.add('hide');
   go(S.scene);
 }
-function cont(){const s=load();if(!s)return startNew();hideCovers();S=s;restoreView();run()}
+function cont(){read=new Set(readList(':read'));const s=load();if(!s)return startNew();hideCovers();S=s;restoreView();run()}
 
-function showEnding(sc){
-  clearInterval(typing);typing=null;
-  const id=sc.name,list=foundEndings();
-  if(!list.includes(id)){list.push(id);store.set(key()+':endings',JSON.stringify(list))}
-  store.del(key());
-  const no=G.endings.indexOf(id)+1;
-  $('#ecard').innerHTML=`<div class="seal">결말<b>${no}</b></div><p class="k">${G.endings.length}개의 결말 가운데</p><h2>${esc(sc.title||sc.name)}</h2>
-   <div class="esc">${G.scores.map(k=>`<span>${esc(k)} <b>${S.scores[k]??0}</b></span>`).join('')}</div>
-   <div class="elist">${G.endings.map(e=>list.includes(e)?`<span class="got">${esc(G.scenes[e].title||e)}</span>`:'<span>아직 못 본 결말</span>').join('')}</div>
-   <div class="erow">${S.hist.length?'<button class="plate big" type="button" data-a="back">다른 선택 해 보기</button>':''}<button class="pill" type="button" data-a="new">처음부터</button><button class="pill" type="button" data-a="title">처음 화면</button></div>`;
-  $('#ending').classList.add('on');$('#box').classList.add('hide');$('#cine').classList.remove('on');$('#stage').classList.remove('cine');
-}
 function showTitle(){
-  clearInterval(typing);typing=null;hideCovers();$('#stage').classList.remove('playing');$('#box').classList.add('hide');
+  pauseAuto();$('#stage').classList.remove('clean');  clearInterval(typing);typing=null;hideCovers();$('#stage').classList.remove('playing');$('#box').classList.add('hide');
   document.querySelectorAll('#chars .slot').forEach((s,ix)=>{slotTok[ix]++;s.classList.add('hide');s.dataset.k='';s.innerHTML=''});
   S=null;stopMusic();
   const m=G.meta;$('#ttl').textContent=m['제목']||'제목 없는 게임';$('#kicker').textContent=m['부제']||'';$('#sub').textContent=m['소개']||'';
   document.title=m['제목']||document.title;
-  $('#bcont').hidden=!load();
+  $('#bcont').hidden=!load();$('#bnew').textContent=load()?'새 이야기':'이야기 시작';
   const f=foundEndings().filter(e=>G.endings.includes(e));
   $('#found').textContent=G.endings.length?`찾은 결말 ${f.length} / ${G.endings.length}`:'';
   $('#maker').textContent=m['제작']?'만든 사람 · '+m['제작']:'';
@@ -692,16 +882,81 @@ function showTitle(){
 }
 
 /* 창 */
-function modal(title,html){$('#mtitle').textContent=title;$('#mbody').innerHTML=html;$('#modal').classList.add('on');$('#mbody').scrollTop=0}
-async function showKnow(id){
-  const k=G.knows[id];if(!k)return;
-  const u=k.image?await resolve('know',k.image):null;
-  modal(k.title,(u?`<img alt="" src="${u}">`:'')+k.body.map(p=>`<p>${esc(p)}</p>`).join(''));
+function readList(suffix,def=[]){try{return JSON.parse(store.get(key()+suffix))??def}catch{return def}}
+function modal(title,html){
+  pauseAuto();if(!shown('#modal'))lastFocus=document.activeElement;
+  $('#mtitle').textContent=title;$('#mbody').innerHTML=html;
+  $('#modal').classList.add('on');$('#mbody').scrollTop=0;$('#mclose').focus();
 }
+function dismiss(){
+  if(!shown('#modal'))return;
+  $('#modal').classList.remove('on');if(lastFocus?.isConnected)lastFocus.focus();
+}
+const control=(id,label)=>'<button data-panel="'+id+'">'+esc(label)+'</button>';
+function menuButtons(items){return '<div class="klist">'+items.map(([id,label])=>control(id,label)).join('')+'</div>'}
 function knowList(){
-  const got=new Set([...(S?S.knows:[]),...JSON.parse(store.get(key()+':knows')||'[]')]);
-  modal('알고 가기 모음',`<div class="klist">${G.knowOrder.map(id=>got.has(id)?`<button type="button" data-k="${esc(id)}">${esc(G.knows[id].title)}</button>`:'<button type="button" class="lock">아직 열지 않은 이야기</button>').join('')||'<p>알고 가기가 없어요.</p>'}</div>`);
+  const got=new Set(readList(':knows'));
+  modal('역사의 기록','<p>읽어 본 시대와 앞으로 만날 사건을 살펴보세요.</p><div class="klist">'+G.knowOrder.map(id=>'<button data-k="'+esc(id)+'">'+(got.has(id)?'◆ ':'◇ ')+esc(G.knows[id].title)+'</button>').join('')+control('facts','연표와 출처 보기')+'</div>');
 }
+function showKnow(id){
+  const k=G.knows[id];if(!k)return knowList();
+  modal(k.title,k.body.map(t=>'<p>'+esc(t)+'</p>').join('')+menuButtons([['history','역사의 기록 전체 보기'],['facts','연표와 출처 보기']]));
+  if(k.image)resolve('know',k.image).then(u=>{if(u&&$('#mtitle').textContent===k.title)$('#mbody').insertAdjacentHTML('afterbegin','<img alt="" src="'+u+'">')});
+}
+const events=[
+ ['1979. 12. 12.','군사반란으로 신군부가 군 지휘권을 장악했습니다.','https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i500150'],
+ ['1980. 5. 18. ~ 5. 27.','광주와 전남에서 시민들이 민주주의를 요구했습니다. 계엄군의 폭력적인 진압으로 많은 사람이 희생됐습니다.','https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i501000'],
+ ['1987. 1월 ~ 6월','박종철 고문치사 사건과 4·13 호헌 조치에 분노한 시민들이 전국에서 민주화를 요구했습니다.','https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i500500'],
+ ['1987. 6. 29.','시민들이 요구한 대통령 직선제 개헌을 수용하는 선언이 나왔습니다.','https://contents.history.go.kr/front/hm/view.do?levelId=hm_151_0050'],
+ ['1987. 10월과 12월','헌법을 개정하고 대통령 직접 선거를 실시했습니다.','https://theme.archives.go.kr/next/govpo/detail.do?policySeq=106'],
+ ['1995. 12월','5·18 민주화운동 등에 관한 특별법이 제정됐습니다.','https://theme.archives.go.kr/next/govpo/detail.do?policySeq=218']
+];
+function routePanel(){
+  const s=S||load()||readList(':last',null);
+  if(!s)return modal('나의 역사 기록','아직 기록이 없습니다. 새 이야기를 시작해 보세요.');
+  const list=s.hist.map((h,i)=>'<section><small>'+esc(h.place?.slice(0,2).join(' · '))+'　/　'+esc(h.title)+'</small>'+esc(h.label)+'<p>'+esc(h.note)+'</p>'+(S?'<button class="inlinebtn" data-rewind="'+i+'">이 선택부터 다시</button>':'')+'</section>').join('');
+  const scene=G.scenes[s.scene];
+  modal('나의 역사 기록','<p>'+esc(scene?.title)+' · 선택 '+s.hist.length+'회</p><div class="timeline">'+(list||'첫 결정을 앞두고 있습니다.')+'</div>'+
+    (scene?.kind==='결말'?'<p>'+esc(scene.question)+'</p>':'')+menuButtons([['papers','수집한 자료'],['saveReport','이야기 기록 내려받기'],['facts','실제 역사와 비교하기']]));
+}
+function downloadReport(){
+  const s=S||load()||readList(':last',null);if(!s)return;
+  const scene=G.scenes[s.scene];
+  const lines=['피로 물든 계급장','강민우의 이야기 · 역사적 사건을 배경으로 한 창작물',...s.hist.map((h,i)=>(i+1)+'. '+h.place.join(' · ')+'\n'+h.label+'\n'+h.note),scene.title,scene.kind==='결말'?scene.question:'가장 어려웠던 선택은 무엇이었나요?','실제 역사의 흐름',...events.map(e=>e.join(' '))];
+  const a=document.createElement('a');a.download='나의_역사_기록.txt';a.href=URL.createObjectURL(new Blob(['\ufeff',lines.join('\n\n')],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function panel(id){
+  switch(id){
+    case 'history':return knowList();
+    case 'facts':return modal('실제 역사의 흐름','<p>강민우와 주변 인물, 편지와 대화는 창작입니다. 아래 날짜를 누르면 우리역사넷 또는 국가기록원의 자료가 열립니다.</p>'+events.map(([date,t,url])=>'<div class="archive"><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+date+' ↗</a><br>'+t+'</div>').join('')+menuButtons([['history','역사의 기록']]));
+    case 'album':{
+      const found=foundEndings();
+      return modal('결말 도감 · '+found.length+' / '+G.endings.length,G.endings.map((e,i)=>'<div class="archive"><small>'+(e==='E7'?'숨은 이야기':'결말 '+(i+1))+'</small>'+(found.includes(e)?esc(G.scenes[e].title):'아직 펼치지 않은 이야기')+'</div>').join('')+menuButtons([['path','나의 역사 기록']]));
+    }
+    case 'papers':{
+      const s=S||load()||readList(':last',null);
+      return modal('모은 자료 · 창작 및 재구성',(s?.papers||[]).slice().reverse().map(p=>'<div class="archive"><small>'+esc(p[1])+'</small>'+esc(p[0])+'<p>'+esc(p.slice(2).join(' '))+'</p></div>').join('')||'이야기를 읽다 보면 편지와 기사를 모을 수 있어요.');
+    }
+    case 'path':return routePanel();
+    case 'saveReport':return downloadReport();
+    case 'menu':return modal('메뉴',menuButtons([['close','이어서 읽기'],['path','나의 역사 기록 · 선택 다시 하기'],['papers','모은 자료'],['history','역사의 기록'],['settings','환경 설정'],['clean','그림만 보기 · 화면을 누르면 복귀'],['title','저장하고 첫 화면으로']]));
+    case 'settings':return modal('환경 설정','<label class="field">글자 속도<select id="rate">'+[[50,'천천히'],[26,'보통'],[11,'빠르게'],[0,'즉시 표시']].map(([v,n])=>'<option value="'+v+'" '+(speed===v?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label class="field">음악 크기<input type="range" id="volume" min="0" max="100" value="'+Math.round(volume*100)+'"></label><p></p>'+menuButtons([['sound',muted()?'음악 켜기':'음악 끄기'],['full','전체 화면 전환']])+'<p></p><p>화면을 누르면 문장이 완성되고, 다시 누르면 다음으로 넘어갑니다. 자동 읽기는 선택 앞에서 멈춥니다. ‘건너뛰기’는 전에 읽은 대사에만 적용됩니다.</p><p>진행 기록은 이 기기의 브라우저에만 저장됩니다. 작업실에서 미리 본 기록은 따로 보관합니다.</p>');
+    case 'sound':toggleSound();return panel('settings');
+    case 'full':return fullscreen();
+    case 'clean':dismiss();$('#stage').classList.add('clean');return;
+    case 'close':return dismiss();
+    case 'log':return modal('대화 기록 · 최신순',S.log.slice().reverse().map(([w,t])=>'<p class="logl">'+(w?'<b>'+esc(w)+'</b>':'')+esc(t)+'</p>').join('')||'기록이 없습니다.');
+    case 'title':dismiss();showTitle();return;
+    case 'start':dismiss();startNew();return;
+    case 'intro':return modal('한 통의 편지','<p>당신은 광주에서 어머니와 사는 스물한 살 강민우입니다. 가족을 돌보며 살아가던 어느 날, 우편함에서 한 통의 편지를 발견합니다.</p><p>실제 역사를 배경으로 인물과 대화를 창작했습니다. 국가 폭력과 죽음에 관한 내용이 있습니다. 힘들면 언제든 메뉴에서 쉬어 가세요.</p><p>화면을 눌러 읽고, 선택 앞에서는 잠깐 멈춰 생각해 보세요. 옳고 그름을 채점하지 않습니다.</p>'+(load()?'<p><b>시작하면 이 기기에 저장된 진행 상황이 바뀝니다.</b></p>':'')+menuButtons([['start','이야기 시작하기']]));
+  }
+}
+function toggleSound(){
+  store.set('vn:mute',muted()?'0':'1');
+  if(muted())stopMusic();else if(S)playMusic(S.music,true);
+  if(S)renderHud();
+}
+
 function fullscreen(){const el=document.documentElement;try{const f=el.requestFullscreen||el.webkitRequestFullscreen;if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else if(f){const p=f.call(el);p&&p.catch&&p.catch(()=>toast('이 기기는 전체 화면을 지원하지 않아요'))}else toast('이 기기는 전체 화면을 지원하지 않아요. 공유 버튼에서 “홈 화면에 추가”를 해 보세요')}catch(e){}}
 
 /* ================= 작업실 ================= */
@@ -760,57 +1015,87 @@ function renderTool(){
 function reparse(text){
   resolved.clear();pending.clear();
   G=parse(text);
-  G.assets.forEach(a=>resolve(a.kind,a.name));
+  // 실제로 방문하는 장면의 파일만 요청합니다.
 }
 
 /* ================= 화면 전환 ================= */
 function route(){
   const tool=location.hash==='#tool';
   $('#game').classList.toggle('on',!tool);$('#tool').classList.toggle('on',tool);
-  if(tool){stopMusic();if(!$('#ed').value)$('#ed').value=useDraft?store.get('vn:draft')||SRC:SRC;renderTool()}
+  if(tool){pauseAuto();stopMusic();if(!$('#ed').value)$('#ed').value=useDraft?store.get('history-v2:draft')||SRC:SRC;renderTool()}
   else if(G&&!S)showTitle();
 }
 
 /* ================= 이벤트 ================= */
 $('#stage').addEventListener('click',e=>{
-  if(e.target.closest('button,.cover,#choices'))return;
+  const b=e.target.closest('[data-panel]');
+  if(b){panel(b.dataset.panel);return}
+  if(e.target.closest('button,.cover,#choices,#top'))return;
   advance();
 });
 document.addEventListener('keydown',e=>{
-  if(location.hash==='#tool'||!S)return;
-  if($('#modal').classList.contains('on')){if(e.key==='Escape')$('#modal').classList.remove('on');return}
-  if(e.key===' '||e.key==='Enter'){e.preventDefault();advance()}
-  if(/^[1-9]$/.test(e.key)&&$('#choices').classList.contains('on'))pick(+e.key-1);
+  if(shown('#tool'))return;
+  if(shown('#modal')){
+    if(e.key==='Escape')dismiss();
+    if(e.key==='Tab'){
+      const focus=[...$('#modal').querySelectorAll('button,a,select,input')],i=focus.indexOf(document.activeElement);
+      if(e.shiftKey&&i===0){e.preventDefault();focus.at(-1).focus()}
+      else if(!e.shiftKey&&i===focus.length-1){e.preventDefault();focus[0].focus()}
+    }
+    return
+  }
+  if(!inPlay())return;
+  if(e.key==='Escape'){$('#stage').classList.remove('clean');panel('menu');return}
+  if(e.key===' '||e.key==='Enter'){
+    if(e.target.closest('button')&&e.target.matches(':focus-visible'))return;
+    e.preventDefault();if(!e.repeat)advance()
+  }
+  if(!e.repeat&&/^[1-9]$/.test(e.key)&&shown('#choices'))pick(+e.key-1);
 });
 $('#choices').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.i)});
-$('#bnew').onclick=()=>startNew();
 $('#bcont').onclick=()=>cont();
-$('#bknow').onclick=()=>knowList();
 $('#bfull').onclick=()=>fullscreen();
-$('#tlink').onclick=()=>{location.hash='tool'};
 $('#kbtn').onclick=()=>{$('#kbtn').classList.remove('new');S.cur?showKnow(S.cur):knowList()};
-$('#logbtn').onclick=()=>modal('대화 기록',S.log.slice().reverse().map(([w,t])=>`<p class="logl">${w?`<b>${esc(w)}</b>`:''}${esc(t)}</p>`).join('')||'<p>아직 기록이 없어요.</p>');
-$('#sndbtn').onclick=()=>{store.set('vn:mute',muted()?'0':'1');if(muted())stopMusic();else{musicName=null;playMusic(S.music,true)}renderHud()};
-$('#menubtn').onclick=()=>modal('메뉴',`<div class="klist"><button type="button" data-m="close">이어서 하기</button><button type="button" data-m="know">알고 가기 모음</button><button type="button" data-m="full">전체 화면</button><button type="button" data-m="title">처음 화면으로 (지금까지 내용은 저장돼요)</button></div>`);
-$('#mclose').onclick=()=>$('#modal').classList.remove('on');
+$('#sndbtn').onclick=toggleSound;
+$('#mclose').onclick=dismiss;
 $('#modal').addEventListener('click',e=>{
-  if(e.target.id==='modal')return $('#modal').classList.remove('on');
+  if(e.target.id==='modal')return dismiss();
   const k=e.target.closest('[data-k]');if(k)return showKnow(k.dataset.k);
-  const m=e.target.closest('[data-m]');if(!m)return;
-  const a=m.dataset.m;$('#modal').classList.remove('on');
-  if(a==='know')knowList();if(a==='full')fullscreen();if(a==='title'){save();showTitle()}
+  const rw=e.target.closest('[data-rewind]');
+  if(rw)modal('여기서 다시 선택할까요?','<p>이후의 진행은 지워지고 발견한 결말은 남습니다.</p><div class="klist"><button data-confirm="'+Number(rw.dataset.rewind)+'">이 선택으로 돌아가기</button>'+control('path','취소')+'</div>');
+  const ok=e.target.closest('[data-confirm]');if(ok)rewind(+ok.dataset.confirm);
+});
+$('#modal').addEventListener('input',e=>{
+  if(e.target.id==='rate'){speed=Number(e.target.value);store.set('history:speed',speed)}
+  if(e.target.id==='volume'){decks[deck].fadeId=(decks[deck].fadeId||0)+1;volume=Number(e.target.value)/100;store.set('history:volume',e.target.value);decks[deck].volume=volume}
 });
 $('#ending').addEventListener('click',e=>{
-  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
-  if(a==='back'){const snap=S.hist.pop();hideCovers();S=Object.assign(snap,{hist:S.hist});restoreView();run()}
-  if(a==='new')startNew();if(a==='title')showTitle();
+  const a=e.target.closest('[data-a]')?.dataset.a;
+  if(a==='back')rewind(S.hist.length-1);
+  if(a==='title')showTitle();
 });
+$('#prev').onclick=()=>{
+  let pos=S.log.length-2;
+  function draw(){
+    const [w,t]=S.log[pos];
+    modal('이전 대사 · '+(pos+1)+' / '+S.log.length,'<p><b>'+esc(w||'해설')+'</b></p><p>'+esc(t)+'</p><div class="row"><button class="inlinebtn" id="older" '+(pos?'':'disabled')+'>이전</button><button class="inlinebtn" id="newer">'+(pos===S.log.length-2?'현재로':'다음')+'</button></div>');
+    $('#older').onclick=()=>{pos--;draw()};$('#newer').onclick=()=>{if(++pos===S.log.length-1)dismiss();else draw()};
+  }if(pos>=0)draw()
+};
+$('#skip').onclick=skipRead;
+$('#auto').onclick=()=>{
+  if(auto)return pauseAuto();
+  auto=true;$('#auto').setAttribute('aria-pressed','true');$('#auto').textContent='자동 멈춤';
+  if(!typing)ready(step());
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAuto()});
+
 // 작업실
 let edT;
-$('#ed').addEventListener('input',()=>{clearTimeout(edT);edT=setTimeout(()=>store.set('vn:draft',$('#ed').value),400)});
-$('#tcheck').onclick=()=>{store.set('vn:draft',$('#ed').value);reparse($('#ed').value);renderTool();$('#tnote').textContent='검사했어요.'};
-$('#tplay').onclick=()=>{store.set('vn:draft',$('#ed').value);useDraft=$('#ed').value!==SRC;try{sessionStorage.setItem('vn:usedraft',useDraft?'1':'')}catch(e){}reparse($('#ed').value);S=null;location.hash='';route()};
-$('#treset').onclick=()=>{$('#ed').value=SRC;store.del('vn:draft');useDraft=false;try{sessionStorage.removeItem('vn:usedraft')}catch(e){}reparse(SRC);renderTool();$('#tnote').textContent='원래 내용으로 되돌렸어요.'};
+$('#ed').addEventListener('input',()=>{clearTimeout(edT);edT=setTimeout(()=>store.set('history-v2:draft',$('#ed').value),400)});
+$('#tcheck').onclick=()=>{store.set('history-v2:draft',$('#ed').value);reparse($('#ed').value);renderTool();$('#tnote').textContent='검사했어요.'};
+$('#tplay').onclick=()=>{store.set('history-v2:draft',$('#ed').value);useDraft=true;try{sessionStorage.setItem('history-v2:usedraft',useDraft?'1':'')}catch(e){}reparse($('#ed').value);S=null;location.hash='';route()};
+$('#treset').onclick=()=>{$('#ed').value=SRC;store.del('history-v2:draft');useDraft=false;try{sessionStorage.removeItem('history-v2:usedraft')}catch(e){}reparse(SRC);renderTool();$('#tnote').textContent='원래 내용으로 되돌렸어요.'};
 $('#tcopy').onclick=()=>{navigator.clipboard?.writeText($('#ed').value).then(()=>$('#tnote').textContent='복사했어요.',()=>{$('#ed').select();$('#tnote').textContent='글이 모두 선택됐어요. 복사해 주세요.'})};
 $('#tfiles').onchange=e=>{
   const fs=[...e.target.files];
@@ -818,15 +1103,15 @@ $('#tfiles').onchange=e=>{
   reparse($('#ed').value);renderTool();$('#tnote').textContent=`파일 ${fs.length}개를 넣었어요. (이 화면을 닫으면 사라져요)`;
 };
 $('#flow').addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;$('#tplay').onclick();startNew(b.dataset.play)});
-$('#tback').onclick=e=>{e.preventDefault();location.hash='';route()};
+$('#tback').onclick=e=>{e.preventDefault();pauseAuto();S=null;useDraft=false;try{sessionStorage.removeItem('history-v2:usedraft')}catch{}reparse(SRC);location.hash='';route()};
 window.addEventListener('hashchange',route);
 
 /* ================= 시작 ================= */
 (async()=>{
-  try{const r=await fetch('story.txt',{cache:'no-cache'});if(!r.ok)throw 0;SRC=await r.text()}
+  try{const r=await fetch('story.txt?v=2',{cache:'no-cache'});if(!r.ok)throw 0;SRC=await r.text()}
   catch(e){$('#loading').innerHTML='story.txt 파일을 불러오지 못했어요.<br><small>인터넷 주소(웹 서버)에서 열어야 해요. 파일을 더블 클릭해서 열면 동작하지 않아요.</small>';return}
-  try{useDraft=sessionStorage.getItem('vn:usedraft')==='1'}catch(e){}
-  const draft=store.get('vn:draft');
+  try{useDraft=sessionStorage.getItem('history-v2:usedraft')==='1'}catch(e){}
+  const draft=store.get('history-v2:draft');
   if(useDraft&&!draft)useDraft=false;
   reparse(useDraft?draft:SRC);
   $('#loading').classList.add('off');
